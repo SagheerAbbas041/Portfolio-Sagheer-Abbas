@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { assets } from "../assets/assets";
+import { Sun, Moon,MoveUpRight, X } from 'lucide-react';
 
 const Navbar = ({ isDarkMode, setIsDarkMode }) => {
   const [isScroll, setIsScroll] = useState(false);
@@ -23,6 +24,7 @@ const Navbar = ({ isDarkMode, setIsDarkMode }) => {
       }
     });
   }, []);
+
 
   return (
     <>
@@ -88,12 +90,15 @@ const Navbar = ({ isDarkMode, setIsDarkMode }) => {
         </ul>
 
         <div className="flex items-center gap-4">
-          <button onClick={() => setIsDarkMode((prev) => !prev)}>
-            <img
-              src={isDarkMode ? assets.sun_icon : assets.moon_icon}
-              alt=""
-              className="w-6"
-            />
+          <button 
+            onClick={() => setIsDarkMode((prev) => !prev)}
+            className="w-6 h-6 flex items-center justify-center"
+          >
+            {isDarkMode ? (
+              <Sun color="white" size={24} />
+            ) : (
+             <Moon color="black" size={24} />
+            )}
           </button>
 
           <a
@@ -102,10 +107,11 @@ const Navbar = ({ isDarkMode, setIsDarkMode }) => {
             px-10 border border-gray-500 rounded-full ml-4 font-ovo dark:border-white/50"
           >
             Contact
-            <img
-              src={isDarkMode ? assets.arrow_icon_dark : assets.arrow_icon}
-              className="w-3"
-            />
+            {isDarkMode ? (
+              <MoveUpRight color="white" size={24} />
+            ) : (
+             <MoveUpRight color="black" size={24} />
+            )}
           </a>
 
           <button className="block md:hidden ml-3" onClick={openMenu}>
@@ -126,11 +132,7 @@ const Navbar = ({ isDarkMode, setIsDarkMode }) => {
           dark:bg-darkHover dark:text-white"
         >
           <div className="absolute top-6 right-6" onClick={closeMenu}>
-            <img
-              src={isDarkMode ? assets.close_white : assets.close_black}
-              alt=""
-              className="w-5 cursor-pointer"
-            />
+            <X size={24} color={isDarkMode ? "white" : "black"} />
           </div>
 
           <li>

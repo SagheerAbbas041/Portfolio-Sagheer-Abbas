@@ -32,8 +32,9 @@ import right_arrow_bold from "./right-arrow-bold.png";
 import right_arrow_bold_dark from "./right-arrow-bold-dark.png";
 import work_1 from "./work-1.jpg";
 import work_2 from "./work-2.jpg";
-import work_3 from "./work-3.png";
-import work_4 from "./work-4.png";
+import work_5 from "./work-5.jpg";
+import work_6 from "./work-6.jpg";
+import work_7 from "./work-7.jpg";
 
 export const assets = {
   user_image,
@@ -72,24 +73,29 @@ export const assets = {
 
 export const workData = [
   {
-    title: "Movie Ticket Booking",
-    description: "Mern Stack",
+    title: "Movie Ticket Booking System",
     bgImage: work_1,
+    link: "https://movie-ticket-booking-system-fronten-one.vercel.app",
   },
   {
-    title: "Project Mana System",
-    description: "Mern Stack",
+    title: "Project Lifecycle Management System",
     bgImage: work_2,
+    link: "https://your-project-link-2.com",
   },
   {
-    title: "Photography site",
-    description: "Web Design",
-    bgImage: work_3,
+    title: "Hospital Management System",
+    bgImage: work_5,
+    link: "https://hospital-management-system-frontend-lemon.vercel.app",
   },
   {
-    title: "UI/UX designing",
-    description: "UI/UX Design",
-    bgImage: work_4,
+    title: "E-Commerece Website",
+    bgImage: work_6,
+    link: "https://e-commerce-clone-alpha.vercel.app/",
+  },
+  {
+    title: "Uber Clone",
+    bgImage: work_7,
+    link: "https://uber-clone-frontend-lemon.vercel.app/",
   },
 ];
 

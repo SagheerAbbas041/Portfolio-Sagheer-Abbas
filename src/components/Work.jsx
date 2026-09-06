@@ -1,5 +1,6 @@
-import { assets, workData } from "../assets/assets";
+import { workData } from "../assets/assets";
 import { motion } from "motion/react";
+import { Send, ArrowRight } from "lucide-react";
 
 const Work = ({ isDarkMode }) => {
   return (
@@ -36,39 +37,38 @@ const Work = ({ isDarkMode }) => {
         Welcome to my web developement portfolio! explore a collection of
         projects showcasing my expertise in front-end developement.
       </motion.p>
-
+     
       <motion.div
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         transition={{ duration: 0.6, delay: 0.9 }}
-        className="grid grid-cols-auto my-10 gap-5 dark:text-black"
+        className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 my-10 gap-5 dark:text-black"
       >
         {workData.map((project, index) => (
           <motion.div
             whileHover={{ scale: 1.05 }}
             transition={{ duration: 0.3 }}
             key={index}
-            className="aspect-square bg-no-repeat bg-cover 
-            bg-center rounded-lg relative cursor-pointer group"
+            className="aspect-square bg-no-repeat bg-cover bg-center rounded-lg relative cursor-pointer group"
             style={{ backgroundImage: `url(${project.bgImage})` }}
           >
-            <div
-              className="bg-white w-10/12 rounded-md absolute bottom-5
-              left-1/2 -translate-x-1/2 py-3 px-5 flex items-center
-            justify-between duration-500 group-hover:bottom-7"
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full h-full block"
             >
-              <div>
-                <h2 className="font-semibold">{project.title}</h2>
-                <p className="text-sm text-gray-700">{project.description}</p>
+              <div className="bg-white w-10/12 rounded-md absolute bottom-5 left-1/2 -translate-x-1/2 py-3 px-5 flex items-center justify-between duration-500 group-hover:bottom-7 gap-2 overflow-hidden">
+                <div className="min-w-0 flex-1">
+                  <h2 className="font-semibold text-sm sm:text-base truncate">
+                    {project.title}
+                  </h2>
+                </div>
+                <div className="border rounded-full border-black w-9 h-9 shrink-0 flex items-center justify-center shadow-[2px_2px_0_#000] group-hover:bg-lime-300 transition">
+                  <Send size={16} />
+                </div>
               </div>
-              <div
-                className="border rounded-full border-black w-9 
-                aspect-square flex items-center justify-center 
-                shadow-[2px_2px_0_#000] group-hover:bg-lime-300 transition"
-              >
-                <img src={assets.send_icon} alt="send icon" className="w-5" />
-              </div>
-            </div>
+            </a>
           </motion.div>
         ))}
       </motion.div>
@@ -84,13 +84,7 @@ const Work = ({ isDarkMode }) => {
        dark:border-white dark:hover:bg-darkHover dark:text-white"
       >
         Show more
-        <img
-          src={
-            isDarkMode ? assets.right_arrow_bold_dark : assets.right_arrow_bold
-          }
-          alt="Right Arrow"
-          className="w-4"
-        />
+        <ArrowRight size={24} color={isDarkMode ? "white" : "black"} />
       </motion.a>
     </motion.div>
   );
