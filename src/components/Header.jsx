@@ -1,83 +1,53 @@
+import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
 import { assets } from "../assets/assets";
-import resume from "../assets/public/Sagheer-Abbas.pdf";
-import { motion } from "motion/react";
-import { Download } from "lucide-react";
 
-const Header = ({ isDarkMode }) => {
-  return (
-    <div
-      className="w-11/12 max-w-3xl text-center mx-auto h-screen flex flex-col
-     items-center justify-center gap-4"
-    >
-      <motion.div
-        initial={{ scale: 0 }}
-        whileInView={{ scale: 1 }}
-        transition={{ duration: 0.8, type: "spring", stiffness: 100 }}
-      >
-        <img src={assets.profile_img} alt="" className="rounded-full w-32" />
-      </motion.div>
-      <motion.h3
-        initial={{ y: -20, opacity: 0 }}
-        whileInView={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.6, delay: 0.3 }}
-        className="flex items-end gap-2 text-xl md:text-2xl mb-3 font-ovo"
-      >
-        Hi I'm Sagheer Abbas{" "}
-        <img src={assets.hand_icon} alt="" className="w-6" />
-      </motion.h3>
-      <motion.h1
-        initial={{ y: -30, opacity: 0 }}
-        whileInView={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.8, delay: 0.3 }}
-        className="text-3xl sm:text-6xl lg:text-[66px] font-ovo"
-      >
-        Mern Stack Developer Based In Pakistan
-      </motion.h1>
-
-      <motion.p
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.6, delay: 0.7 }}
-        className="max-w-2xl mx-auto font-ovo"
-      >
-        I am a frontend developer from M.B.Din, Pakistan with 1 year of
-        experience in niqnex company.
-      </motion.p>
-      <div className="flex flex-col sm:flex-row items-center gap-4 mt-6">
-        <motion.a
-          initial={{ y: -30, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.6, delay: 1 }}
-          href="#contact"
-          className="px-10 py-3 border border-white rounded-full
-         bg-black text-white flex items-center gap-2"
-        >
-          Contact Me{" "}
-          <img src={assets.right_arrow_white} alt="" className="w-4" />
-        </motion.a>
-        <motion.a
-          initial={{ y: -30, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.6, delay: 1.2 }}
-          href={resume}
-          className="px-10 py-3 border rounded-full border-gray-500 flex items-center
-         gap-2"
-          download
-        >
-          My Resuma{" "}
-          {isDarkMode ? (
-            <Download color="white" className="w-4 h-4" />
-          ) : (
-            <img
-              src={assets.download_icon}
-              alt="Download"
-              className="w-4 h-4"
-            />
-          )}
-        </motion.a>
+const Header = () => (
+  <section className="hero" id="top" aria-labelledby="hero-title">
+    <div className="hero-glow" aria-hidden="true" />
+    <div className="hero-content">
+      <div className="hero-copy reveal">
+        <p className="eyebrow"><span className="status-dot" /> Available for opportunities</p>
+        <h1 id="hero-title">
+          Hi, I&apos;m <span>Sagheer Abbas</span>
+          <br />
+          <strong>MERN Stack Developer</strong>
+        </h1>
+        <p className="hero-intro">
+          I build responsive, full-stack web applications that turn thoughtful
+          ideas into useful digital experiences.
+        </p>
+        <p className="hero-location"><MapPin size={17} /> Mandi Bahauddin, Punjab, Pakistan</p>
+        <div className="hero-actions">
+          <a className="button button-primary" href="#projects">
+            View Projects <ArrowDown size={17} />
+          </a>
+          <a className="button button-secondary" href="/resume.pdf" download>
+            Download Resume <ArrowUpRight size={17} />
+          </a>
+        </div>
+        <div className="hero-socials" aria-label="Social profiles">
+          <a href="https://github.com/SagheerAbbas041" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={14} /></a>
+          <a href="https://www.linkedin.com/in/sagheerabbas041" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={14} /></a>
+        </div>
+      </div>
+      <div className="hero-portrait-wrap reveal">
+        <div className="portrait-orbit" aria-hidden="true" />
+        <img
+          className="hero-portrait"
+          src={assets.profile_img}
+          alt="Portrait of Sagheer Abbas"
+          fetchPriority="high"
+        />
+        <div className="portrait-note">
+          <span className="portrait-note-icon">{"</>"}</span>
+          <span><strong>Full-stack</strong><small>Web developer</small></span>
+        </div>
       </div>
     </div>
-  );
-};
+    <a className="scroll-cue" href="#about" aria-label="Scroll to about section">
+      <span /> Scroll to explore
+    </a>
+  </section>
+);
 
 export default Header;

@@ -1,81 +1,30 @@
-import { ArrowRight } from "lucide-react";
-import { serviceData } from "../assets/assets";
-import { motion } from "motion/react";
+import { Braces, Database, LifeBuoy, Server, Wrench } from "lucide-react";
 
-const Services = () => {
-  return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      transition={{ duration: 1 }}
-      id="services"
-      className="w-full px-[12%] py-10 scroll-mt-20"
-    >
-      <motion.h4
-        initial={{ opacity: 0, y: -20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.3 }}
-        className="text-center mb-2 text-lg font-ovo"
-      >
-        What I Offer
-      </motion.h4>
-      <motion.h2
-        initial={{ opacity: 0, y: -20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.5 }}
-        className="text-center text-5xl font-ovo"
-      >
-        My Services
-      </motion.h2>
+const skillGroups = [
+  { icon: Braces, title: "Frontend", skills: ["JavaScript", "React.js", "Next.js"] },
+  { icon: Server, title: "Backend", skills: ["Node.js", "Express.js", "REST API development"] },
+  { icon: Database, title: "Database", skills: ["MongoDB", "Mongoose"] },
+  { icon: Wrench, title: "Tools", skills: ["Postman", "Git and GitHub", "Claude Code"] },
+  { icon: LifeBuoy, title: "IT Support", skills: ["Technical troubleshooting", "Hardware and software support"] },
+];
 
-      <motion.p
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.5, delay: 0.5 }}
-        className="text-center max-w-2xl mx-auto mt-5 mb-12 font-ovo"
-      >
-        I am a frontend developer from Punjab, Pakistan with 1 year of
-        experience in niqnex company
-      </motion.p>
-
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.6, delay: 0.9 }}
-        className="grid grid-cols-auto gap-6 my-10"
-      >
-        {serviceData.map(
-          ({ icon: IconComponent, title, description, link }, index) => (
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              key={index}
-              className="border border-gray-400 rounded-lg px-8 py-12
-                     hover:shadow-black cursor-pointer hover:bg-lightHover hover:-translate-y-1
-                     duration-500 dark:hover:bg-darkHover dark:hover:shadow-white"
-            >
-              <IconComponent className="w-10 h-10 text-gray-700 dark:text-white" />
-
-              <h3 className="text-lg my-4 text-gray-700 dark:text-white">
-                {title}
-              </h3>
-
-              <p className="text-sm text-gray-600 leading-5 dark:text-white/80">
-                {description}
-              </p>
-
-              <a
-                href={link}
-                className="flex items-center gap-2 text-sm mt-5 text-gray-700 dark:text-white"
-              >
-                Read more
-                <ArrowRight className="w-4 h-4 text-gray-700 dark:text-white" />
-              </a>
-            </motion.div>
-          ),
-        )}
-      </motion.div>
-    </motion.div>
-  );
-};
+const Services = () => (
+  <section className="section skills-section" id="skills">
+    <div className="section-heading">
+      <p className="eyebrow">What I work with</p>
+      <h2>Skills &amp; expertise</h2>
+      <p>A practical toolkit for designing, building, and supporting web applications.</p>
+    </div>
+    <div className="skills-grid">
+      {skillGroups.map(({ icon: Icon, title, skills }) => (
+        <article className="skill-card" key={title}>
+          <span className="skill-icon"><Icon size={22} strokeWidth={1.8} /></span>
+          <h3>{title}</h3>
+          <ul>{skills.map((skill) => <li key={skill}>{skill}</li>)}</ul>
+        </article>
+      ))}
+    </div>
+  </section>
+);
 
 export default Services;

@@ -1,172 +1,74 @@
-import { useEffect, useRef, useState } from "react";
-import { assets } from "../assets/assets";
-import { Sun, Moon,MoveUpRight, X } from 'lucide-react';
+import { useEffect, useState } from "react";
+import { Menu, Moon, Sun, X } from "lucide-react";
+
+const links = [
+  ["About", "#about"],
+  ["Skills", "#skills"],
+  ["Projects", "#projects"],
+  ["Experience", "#experience"],
+  ["Education", "#education"],
+  ["Contact", "#contact"],
+];
 
 const Navbar = ({ isDarkMode, setIsDarkMode }) => {
-  const [isScroll, setIsScroll] = useState(false);
-
-  const sideManuRaf = useRef();
-
-  const openMenu = () => {
-    sideManuRaf.current.style.transform = "translateX(-16rem)";
-  };
-
-  const closeMenu = () => {
-    sideManuRaf.current.style.transform = "translateX(16rem)";
-  };
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    window.addEventListener("scroll", () => {
-      if (scrollY > 50) {
-        setIsScroll(true);
-      } else {
-        setIsScroll(false);
-      }
-    });
+    const handleScroll = () => setIsScrolled(window.scrollY > 24);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
 
   return (
-    <>
-      <div className="fixed top-0 right-0 w-11/12 -z-10 translate-y-[-80%] dark:hidden">
-        <img src={assets.header_bg_color} alt="" className="w-full" />
-      </div>
-
-      <nav
-        className={`w-full fixed px-5 lg:px-8 xl:px-[8%] py-4
-        flex items-center justify-between z-50 ${
-          isScroll
-            ? "bg-white bg-opacity-50 backdrop-blur-lg shadow-sm dark:bg-darkTheme dark:shadow-white/20"
-            : ""
-        }`}
-      >
-        <a href="#top">
-          <img
-            src={isDarkMode ? assets.logo_dark : assets.logo}
-            className="w-28 cursor-pointer mr-14"
-            alt=""
-          />
+    <header className={`site-header${isScrolled ? " site-header-scrolled" : ""}`}>
+      <nav className="nav-shell" aria-label="Main navigation">
+        <a className="brand" href="#top" onClick={() => setMenuOpen(false)} aria-label="Sagheer Abbas home">
+          <span className="brand-mark">SA</span>
+          <span>Sagheer<span className="brand-dot">.</span></span>
         </a>
-
-        <ul
-          className={`hidden md:flex items-center gap-6
-          lg:gap-8 rounded-full px-12 py-3
-          bg-white shadow-sm bg-opacity-50
-          ${
-            isScroll
-              ? "dark:bg-darkTheme dark:border dark:border-white/50"
-              : "bg-white shadow-sm bg-opacity-50 dark:border dark:border-white/50 dark:bg-transparent"
-          }`}
-        >
-          <li>
-            <a className="font-ovo" href="#top">
-              Home
-            </a>
-          </li>
-
-          <li>
-            <a className="font-ovo" href="#about">
-              About me
-            </a>
-          </li>
-
-          <li>
-            <a className="font-ovo" href="#services">
-              Services
-            </a>
-          </li>
-
-          <li>
-            <a className="font-ovo" href="#work">
-              My Work
-            </a>
-          </li>
-
-          <li>
-            <a className="font-ovo" href="#contact">
-              Contact me
-            </a>
-          </li>
-        </ul>
-
-        <div className="flex items-center gap-4">
-          <button 
-            onClick={() => setIsDarkMode((prev) => !prev)}
-            className="w-6 h-6 flex items-center justify-center"
+        <div className={`nav-links${menuOpen ? " nav-links-open" : ""}`}>
+          {links.map(([label, href]) => (
+            <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>
+          ))}
+        </div>
+        <div className="nav-actions">
+          <button
+            className="icon-button theme-toggle"
+            type="button"
+            onClick={() => setIsDarkMode((previous) => !previous)}
+            aria-label={`Switch to ${isDarkMode ? "light" : "dark"} mode`}
+            title={`Switch to ${isDarkMode ? "light" : "dark"} mode`}
           >
-            {isDarkMode ? (
-              <Sun color="white" size={24} />
-            ) : (
-             <Moon color="black" size={24} />
-            )}
+            {isDarkMode ? <Sun size={19} /> : <Moon size={19} />}
           </button>
-
-          <a
-            href="#contact"
-            className="py-2 hidden lg:flex items-center gap-3
-            px-10 border border-gray-500 rounded-full ml-4 font-ovo dark:border-white/50"
+          <button
+            className="icon-button menu-toggle"
+            type="button"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
           >
-            Contact
-            {isDarkMode ? (
-              <MoveUpRight color="white" size={24} />
-            ) : (
-             <MoveUpRight color="black" size={24} />
-            )}
-          </a>
-
-          <button className="block md:hidden ml-3" onClick={openMenu}>
-            <img
-              src={isDarkMode ? assets.menu_white : assets.menu_black}
-              alt=""
-              className="w-6"
-            />
+            {menuOpen ? <X size={21} /> : <Menu size={21} />}
           </button>
         </div>
-
-        {/* mobile menu */}
-
-        <ul
-          ref={sideManuRaf}
-          className="flex md:hidden flex-col gap-4 py-20 px-10 fixed -right-64
-          top-0 bottom-0 w-64 z-50 h-screen bg-rose-50 transition duration-500
-          dark:bg-darkHover dark:text-white"
-        >
-          <div className="absolute top-6 right-6" onClick={closeMenu}>
-            <X size={24} color={isDarkMode ? "white" : "black"} />
-          </div>
-
-          <li>
-            <a className="font-Ovo" onClick={closeMenu} href="#top">
-              Home
-            </a>
-          </li>
-
-          <li>
-            <a className="font-Ovo" onClick={closeMenu} href="#about">
-              About me
-            </a>
-          </li>
-
-          <li>
-            <a className="font-Ovo" onClick={closeMenu} href="#services">
-              Services
-            </a>
-          </li>
-
-          <li>
-            <a className="font-Ovo" onClick={closeMenu} href="#work">
-              My Work
-            </a>
-          </li>
-
-          <li>
-            <a className="font-Ovo" onClick={closeMenu} href="#contact">
-              Contact me
-            </a>
-          </li>
-        </ul>
+        <div id="mobile-navigation" className={`mobile-navigation${menuOpen ? " mobile-navigation-open" : ""}`}>
+          {links.map(([label, href]) => (
+            <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>
+          ))}
+        </div>
       </nav>
-    </>
+    </header>
   );
 };
 

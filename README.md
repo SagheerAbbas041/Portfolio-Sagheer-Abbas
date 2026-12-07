@@ -1,112 +1,29 @@
-# Sagheer Abbas - Portfolio
+# Sagheer Abbas — Portfolio
 
-A modern and responsive personal portfolio website built to showcase my skills, education, professional experience, services, projects, and resume as a MERN Stack Developer.
+A responsive personal portfolio built with React, Vite, Tailwind CSS, and Lucide icons. It includes a dark/light theme, project showcase, skills, experience, education, and contact links.
 
-## 🌐 Live Preview
+## Run locally
 
-<a href="https://sagheer-abbas-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer">
-  🚀 View Live Portfolio
-</a>
+```sh
+npm install
+npm run dev
+```
 
-## 👨‍💻 About Me
+Create and preview a production build:
 
-Hi, I'm **Sagheer Abbas**, a MERN Stack Developer passionate about building modern, responsive, and user-friendly web applications.
+```sh
+npm run build
+npm run preview
+```
 
-I specialize in:
+## Resume
 
-- JavaScript
-- React.js
-- Node.js
-- Express.js
-- MongoDB
-- REST APIs
-- Tailwind CSS
-- Git & GitHub
+Place the latest resume at `public/resume.pdf`. The hero download button links to `/resume.pdf`. The existing source PDF is retained at `src/assets/public/Sagheer-Abbas.pdf`.
 
-This portfolio showcases my development journey, technical skills, education, professional experience, services, and projects.
+## Project links
 
-## ✨ Features
+Project cards are in `src/assets/assets.js`. Replace each demo and repository placeholder with the corresponding live project and GitHub URLs before publishing.
 
-- 🌐 Modern and responsive portfolio website
-- 🌙 Dark and light mode
-- 📱 Fully responsive design
-- 🧭 Responsive navigation bar
-- 👨‍💻 About Me section
-- 🎓 Education section
-- 💼 Professional experience
-- 🛠️ Technical skills
-- 🚀 Services section
-- 💻 Projects / Latest Work section
-- 📄 Resume / CV download
-- 📩 Contact section
-- ✨ Smooth animations using Motion
-- 📱 Mobile navigation menu
-- 🔗 GitHub and social links
-- ⚡ Fast development with Vite
+## Deploy to Vercel
 
-## 🛠️ Technologies Used
-
-### Frontend
-
-- React.js
-- JavaScript
-- HTML5
-- CSS3
-- Tailwind CSS
-- Motion
-
-### Development Tools
-
-- Vite
-- Git
-- GitHub
-- VS Code
-- Vercel
-
-## 📂 Portfolio Sections
-
-### 🏠 Home
-
-Introduction section containing my name, role, short description, and important links.
-
-### 👨‍💻 About Me
-
-Information about my development skills, education, experience, and projects.
-
-### 🛠️ Services
-
-The services section showcases:
-
-- Web Development
-- Mobile App Development
-- UI/UX Design
-- Graphics Design
-
-### 💻 My Work
-
-A collection of my latest projects with project images, titles, descriptions, and links.
-
-### 🎓 Education
-
-Information about my educational background and Computer Science degree.
-
-### 💼 Experience
-
-Details about my professional development experience and technical expertise.
-
-### 📄 Resume
-
-Visitors can view or download my resume directly from the portfolio.
-
-### 📩 Contact
-
-A contact section for professional inquiries, collaborations, projects, and opportunities.
-
-## 🌙 Dark Mode
-
-The portfolio supports both light and dark themes.
-
-Dark mode is controlled using React state:
-
-```jsx
-const [isDarkMode, setIsDarkMode] = useState(true);
+Import the repository into Vercel, keep the Vite defaults (`npm run build` and `dist`), and deploy. Vercel will serve the static `public` assets, including `/resume.pdf`.
