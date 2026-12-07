@@ -14,7 +14,7 @@ export const workData = [
       "A central workspace for tracking projects from kickoff to delivery, with approvals and clear workflow visibility.",
     stack: ["React.js", "Node.js", "Express.js", "MongoDB"],
     link: "https://PROJECT-LIFECYCLE-DEMO.vercel.app",
-    github: "https://github.com/SagheerAbbas041/PROJECT-LIFECYCLE-REPOSITORY",
+    github: "https://github.com/SagheerAbbas041/Final-Year-Project",
   },
   {
     title: "Hospital Management System",

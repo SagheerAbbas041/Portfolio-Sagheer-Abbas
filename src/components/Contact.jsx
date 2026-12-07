@@ -10,7 +10,12 @@ const Contact = () => (
           Reach out for a project, collaboration, or opportunity. I&apos;d be glad
           to hear from you.
         </p>
-        <a className="button button-primary" href="mailto:sagheerabbas700@gmail.com?subject=Let%27s%20work%20together">
+        <a
+          className="button button-primary"
+          href="https://mail.google.com/mail/?view=cm&fs=1&to=sagheerabbas700%40gmail.com&su=Let%27s%20work%20together"
+          target="_blank"
+          rel="noreferrer"
+        >
           Send me an email <ArrowUpRight size={17} />
         </a>
       </div>

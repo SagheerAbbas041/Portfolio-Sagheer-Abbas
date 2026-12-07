@@ -11,7 +11,7 @@ const Footer = () => (
       <div className="footer-links">
         <a href="https://github.com/SagheerAbbas041" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={14} /></a>
         <a href="https://www.linkedin.com/in/sagheerabbas041" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={14} /></a>
-        <a href="https://sagheer-abbasportfolio.vercel.app">Portfolio <ArrowUpRight size={14} /></a>
+        <a href="https://sagheer-abbas-portfolio.vercel.app/" target="_blank" rel="noreferrer">Portfolio <ArrowUpRight size={14} /></a>
       </div>
       <small>© {new Date().getFullYear()} Sagheer Abbas. All rights reserved.</small>
     </div>
